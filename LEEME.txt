@@ -1,0 +1,8 @@
+ALENOTES
+
+Tus ideas, a tu manera.
+
+Para probarla: abrí index.html con Chrome.
+Para instalarla como aplicación en Android: publicá todos los archivos de esta carpeta en un sitio HTTPS (por ejemplo, GitHub Pages), abrí la dirección en Chrome y elegí Instalar aplicación o Añadir a pantalla principal.
+
+Incluye notas con búsqueda, edición, guardado local, colores, fondos, tipografías, tamaño y color del texto, formato básico e imágenes de portada.

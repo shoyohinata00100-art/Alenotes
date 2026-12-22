@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f1eb">
+<meta name="description" content="Alenotes: tu espacio personal para crear notas a tu manera.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Alenotes</title>
+<style>
+:root{--bg:#f5f1eb;--panel:#fffdfa;--text:#262522;--muted:#77736c;--line:#e8e1d8;--accent:#7868b5;--soft:#eee9f8;--shadow:0 8px 28px rgba(42,34,25,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .2s,color .2s}
+body.dark{--bg:#17171c;--panel:#222229;--text:#f3f0f7;--muted:#aaa5b2;--line:#393640;--accent:#b4a3f0;--soft:#332d43;--shadow:0 8px 28px rgba(0,0,0,.22)}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{max-width:920px;margin:auto;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 2px 18px;gap:12px}
+.welcome{position:relative;height:190px;border-radius:20px;overflow:hidden;margin:0 0 16px;background:#30264d;box-shadow:var(--shadow)}.welcome img{width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block}.welcome-copy{position:absolute;left:0;right:0;bottom:0;padding:28px 15px 13px;color:white;background:linear-gradient(transparent,rgba(17,12,35,.82));display:flex;flex-direction:column;gap:3px}.welcome-copy strong{font-size:16px}.welcome-copy span{font-size:11px;opacity:.92}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:40px;height:40px;border-radius:14px;background:var(--accent);color:white;display:grid;place-items:center;font-size:22px;font-weight:800}
+h1{font-size:23px;margin:0;letter-spacing:-.7px}.sub{font-size:12px;color:var(--muted);margin-top:2px}
+.iconbtn,.smallbtn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:13px;padding:10px 12px}
+.toolbar{display:flex;gap:9px;margin:6px 0 18px}.search{flex:1;min-width:0;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 14px;color:var(--text);outline:none}
+.search:focus,input:focus,textarea:focus,select:focus{border-color:var(--accent);outline:2px solid color-mix(in srgb,var(--accent) 18%,transparent)}
+.primary{background:var(--accent);color:white;border:0;border-radius:14px;padding:12px 16px;font-weight:650}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 12px}.sectionhead h2{font-size:15px;margin:0}.count{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.note{min-height:160px;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;position:relative}
+.note-cover{height:64px;background:var(--note-bg,var(--soft));background-size:cover;background-position:center}
+.note-body{padding:12px;display:flex;flex-direction:column;gap:7px;flex:1}
+.note-title{font-weight:700;font-size:15px;overflow-wrap:anywhere}.note-preview{font-size:12px;color:var(--muted);line-height:1.45;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.note-meta{margin-top:auto;padding-top:5px;color:var(--muted);font-size:10px;display:flex;justify-content:space-between}
+.empty{grid-column:1/-1;text-align:center;padding:38px 18px;border:1px dashed var(--line);border-radius:18px;color:var(--muted)}
+.empty strong{display:block;color:var(--text);margin-bottom:5px}
+.overlay{position:fixed;inset:0;background:rgba(10,10,14,.55);z-index:5;display:none;align-items:flex-end;justify-content:center}
+.overlay.show{display:flex}.editor{width:100%;max-width:760px;height: min(94dvh,900px);background:var(--panel);border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden;color:var(--text)}
+.editor-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);gap:8px}
+.editor-head strong{font-size:14px}.head-actions{display:flex;gap:7px}
+.editor-scroll{padding:15px;overflow:auto;flex:1}
+.field{width:100%;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+#noteTitle{font-size:21px;font-weight:750;border:0;padding:8px 2px}
+.formatbar{display:flex;gap:6px;flex-wrap:wrap;margin:3px 0 10px}
+.formatbar button{min-width:36px;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text)}
+#noteContent{min-height:230px;outline:none;border:1px solid var(--line);border-radius:13px;padding:14px;line-height:1.6;overflow-wrap:anywhere;background:var(--note-bg,var(--panel));background-image:var(--pattern,none);font-family:var(--note-font,inherit);font-size:var(--note-size,16px)}
+#noteContent:empty:before{content:"Escribí lo que quieras...";color:var(--muted)}
+.customize{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.customize h3{font-size:14px;margin:0 0 12px}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.control label{display:block;font-size:11px;color:var(--muted);margin:0 0 5px}.control input,.control select{width:100%;min-width:0;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px}
+.colorrow{display:flex;gap:8px;align-items:center}.colorrow input{height:40px;padding:3px}
+.footer-actions{display:flex;gap:9px;padding:12px 14px;border-top:1px solid var(--line);padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.footer-actions button{flex:1}
+.hidden{display:none!important}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.overlay{align-items:center;padding:20px}.editor{height:90dvh;border-radius:22px}.app{padding-left:24px;padding-right:24px}}
+@media(max-width:360px){.welcome{height:155px}.app{padding-left:11px;padding-right:11px}.grid{gap:8px}.note-body{padding:10px}.controls{gap:7px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">☾</div><div><h1>Alenotes</h1><div class="sub">Tus ideas, a tu manera.</div></div></div>
+ <button class="iconbtn" id="themeBtn" aria-label="Cambiar tema">☾</button>
+</header>
+<section class="welcome" aria-label="Portada de Alenotes"><img src="portada-alenotes.png" alt="Portada de Alenotes con una luna, música y elementos para organizar tareas"><div class="welcome-copy"><strong>Tus ideas, a tu manera.</strong><span>Notas, inspiración y organización en un solo lugar.</span></div></section>
+<div class="toolbar"><input id="search" class="search" placeholder="Buscar notas..." aria-label="Buscar notas"><button class="primary" id="newBtn">＋ Nota</button></div>
+<div class="sectionhead"><h2>Mis notas</h2><span class="count" id="count">0 notas</span></div>
+<div class="grid" id="notesGrid"></div>
+</div>
+
+<div class="overlay" id="overlay">
+ <section class="editor" role="dialog" aria-modal="true" aria-label="Editor de nota">
+  <div class="editor-head"><button class="smallbtn" id="closeBtn">← Volver</button><strong id="editorLabel">Nueva nota</strong><div class="head-actions"><button class="smallbtn" id="deleteBtn">🗑</button></div></div>
+  <div class="editor-scroll">
+   <input id="noteTitle" class="field" placeholder="Título de la nota" maxlength="100">
+   <div class="formatbar">
+    <button data-cmd="bold"><b>B</b></button><button data-cmd="italic"><i>I</i></button><button data-cmd="underline"><u>U</u></button>
+    <button data-cmd="insertUnorderedList">• Lista</button><button data-cmd="insertOrderedList">1. Lista</button>
+    <button data-cmd="removeFormat">Tx</button>
+   </div>
+   <div id="noteContent" contenteditable="true" spellcheck="true"></div>
+   <div class="customize">
+    <h3>Personalizá esta nota</h3>
+    <div class="controls">
+     <div class="control"><label for="noteColor">Color de fondo</label><div class="colorrow"><input type="color" id="noteColor" value="#fff4d9"><button class="smallbtn" id="resetColor">Restablecer</button></div></div>
+     <div class="control"><label for="notePattern">Diseño de fondo</label><select id="notePattern"><option value="none">Liso</option><option value="lines">Rayado</option><option value="grid">Cuadrícula</option><option value="dots">Puntos</option></select></div>
+     <div class="control"><label for="noteFont">Tipografía</label><select id="noteFont"><option value="system-ui">Sistema</option><option value="Georgia,serif">Georgia</option><option value="'Courier New',monospace">Máquina de escribir</option><option value="Arial,sans-serif">Arial</option><option value="Verdana,sans-serif">Verdana</option></select></div>
+     <div class="control"><label for="noteSize">Tamaño de texto</label><select id="noteSize"><option value="14px">Pequeño</option><option value="16px" selected>Mediano</option><option value="19px">Grande</option><option value="23px">Muy grande</option></select></div>
+     <div class="control"><label for="coverImage">Imagen de portada</label><input type="file" id="coverImage" accept="image/*"></div>
+     <div class="control"><label for="textColor">Color del texto</label><input type="color" id="textColor" value="#262522"></div>
+    </div>
+   </div>
+  </div>
+  <div class="footer-actions"><button class="smallbtn" id="cancelBtn">Cancelar</button><button class="primary" id="saveBtn">Guardar nota</button></div>
+ </section>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let notes=[],editingId=null,coverData="";
+const STORE="notestudio.notes.v1",THEME="notestudio.theme.v1";
+try{notes=JSON.parse(localStorage.getItem(STORE)||"[]")}catch(e){notes=[]}
+if(localStorage.getItem(THEME)==="dark")document.body.classList.add("dark");
+function persist(){localStorage.setItem(STORE,JSON.stringify(notes))}
+function safeText(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function plain(html){let d=document.createElement("div");d.innerHTML=html;return d.textContent||""}
+function dateLabel(ts){return new Date(ts).toLocaleDateString("es-AR",{day:"numeric",month:"short"})}
+function render(){
+ const q=$("search").value.trim().toLowerCase(),grid=$("notesGrid");
+ const shown=notes.filter(n=>(n.title+" "+plain(n.content)).toLowerCase().includes(q)).sort((a,b)=>b.updated-a);
+ $("count").textContent=shown.length+" "+(shown.length===1?"nota":"notas");
+ if(!shown.length){grid.innerHTML='<div class="empty"><strong>'+(q?"No hay resultados":"Todavía no hay notas")+'</strong>'+(q?"Probá con otra búsqueda.":"Creá tu primera nota y empezá a personalizarla.")+'</div>';return}
+ grid.innerHTML=shown.map(n=>`<article class="note" data-id="${n.id}"><div class="note-cover" style="background-color:${n.color||"var(--soft)"};${n.cover?`background-image:url('${n.cover}')`:""}"></div><div class="note-body"><div class="note-title">${safeText(n.title||"Sin título")}</div><div class="note-preview">${safeText(plain(n.content).slice(0,150)||"Nota vacía")}</div><div class="note-meta"><span>${dateLabel(n.updated)}</span><span>✎ Abrir</span></div></div></article>`).join("");
+ grid.querySelectorAll(".note").forEach(el=>el.addEventListener("click",()=>openEditor(el.dataset.id)));
+}
+function patternValue(v){return ({none:"none",lines:"repeating-linear-gradient(to bottom, transparent 0 27px, rgba(120,104,181,.18) 28px 29px)",grid:"linear-gradient(rgba(120,104,181,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(120,104,181,.15) 1px,transparent 1px)",dots:"radial-gradient(rgba(120,104,181,.28) 1px,transparent 1.5px)"})[v]||"none"}
+function applyPreview(){
+ $("noteContent").style.setProperty("--note-bg",$("noteColor").value);
+ $("noteContent").style.setProperty("--pattern",patternValue($("notePattern").value));
+ $("noteContent").style.setProperty("--note-font",$("noteFont").value);
+ $("noteContent").style.setProperty("--note-size",$("noteSize").value);
+ $("noteContent").style.color=$("textColor").value;
+}
+function openEditor(id=null){
+ editingId=id;coverData="";
+ const n=notes.find(x=>x.id===id);
+ $("editorLabel").textContent=n?"Editar nota":"Nueva nota";
+ $("noteTitle").value=n?.title||"";$("noteContent").innerHTML=n?.content||"";
+ $("noteColor").value=n?.color||"#fff4d9";$("notePattern").value=n?.pattern||"none";
+ $("noteFont").value=n?.font||"system-ui";$("noteSize").value=n?.size||"16px";$("textColor").value=n?.textColor||"#262522";
+ coverData=n?.cover||"";$("coverImage").value="";$("deleteBtn").classList.toggle("hidden",!n);
+ applyPreview();$("overlay").classList.add("show");setTimeout(()=>$("noteTitle").focus(),100);
+}
+function closeEditor(){$("overlay").classList.remove("show");editingId=null}
+function saveNote(){
+ const old=notes.find(x=>x.id===editingId),now=Date.now();
+ const n={id:editingId||String(now)+Math.random().toString(16).slice(2),title:$("noteTitle").value.trim()||"Sin título",content:$("noteContent").innerHTML,color:$("noteColor").value,pattern:$("notePattern").value,font:$("noteFont").value,size:$("noteSize").value,textColor:$("textColor").value,cover:coverData||old?.cover||"",updated:now};
+ if(old)notes=notes.map(x=>x.id===editingId?n:x);else notes.unshift(n);
+ persist();render();closeEditor();
+}
+$("newBtn").onclick=()=>openEditor();$("closeBtn").onclick=closeEditor;$("cancelBtn").onclick=closeEditor;$("saveBtn").onclick=saveNote;
+$("deleteBtn").onclick=()=>{if(editingId&&confirm("¿Eliminar esta nota?")){notes=notes.filter(n=>n.id!==editingId);persist();render();closeEditor()}};
+$("search").addEventListener("input",render);["noteColor","notePattern","noteFont","noteSize","textColor"].forEach(id=>$(id).addEventListener("input",applyPreview));
+$("resetColor").onclick=()=>{$("noteColor").value=document.body.classList.contains("dark")?"#292631":"#fffdfa";applyPreview()};
+document.querySelectorAll("[data-cmd]").forEach(b=>b.onclick=()=>{ $("noteContent").focus();document.execCommand(b.dataset.cmd,false,null);});
+$("coverImage").onchange=e=>{const f=e.target.files?.[0];if(!f)return;if(f.size>3*1024*1024){alert("Elegí una imagen de menos de 3 MB para cuidar el espacio del celular.");e.target.value="";return}const r=new FileReader();r.onload=()=>{coverData=r.result};r.readAsDataURL(f)};
+$("themeBtn").onclick=()=>{document.body.classList.toggle("dark");localStorage.setItem(THEME,document.body.classList.contains("dark")?"dark":"light");$("themeBtn").textContent=document.body.classList.contains("dark")?"☀":"☾"};
+$("themeBtn").textContent=document.body.classList.contains("dark")?"☀":"☾";
+if("serviceWorker"in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+render();
+</script>
+</body>
+</html>
