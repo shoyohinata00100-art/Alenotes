@@ -1,8 +1,21 @@
-ALENOTES
+ALENOTES 2.0
 
-Tus ideas, a tu manera.
+Para actualizar tu aplicación publicada:
+1. Abrí tu repositorio de GitHub.
+2. Entrá en Add file > Upload files.
+3. Subí y reemplazá index.html, manifest.webmanifest, sw.js, icon.svg y portada-alenotes.png.
+4. Confirmá con Commit changes.
+5. Esperá a que GitHub Pages publique los cambios.
+6. Cerrá y volvé a abrir Alenotes. Si ves la versión anterior, actualizá la página o cerrá la app y abrila de nuevo.
 
-Para probarla: abrí index.html con Chrome.
-Para instalarla como aplicación en Android: publicá todos los archivos de esta carpeta en un sitio HTTPS (por ejemplo, GitHub Pages), abrí la dirección en Chrome y elegí Instalar aplicación o Añadir a pantalla principal.
+Novedades:
+- Categorías y carpetas para organizar notas.
+- Fondo personalizado para la pantalla principal.
+- Portadas con vista completa de la imagen (sin recorte) y compresión automática.
+- Listas de tareas con casillas.
+- Fechas importantes y recordatorios.
+- Filtros por categoría y carpeta.
 
-Incluye notas con búsqueda, edición, guardado local, colores, fondos, tipografías, tamaño y color del texto, formato básico e imágenes de portada.
+Almacenamiento: las notas y personalizaciones se guardan localmente en el dispositivo/navegador. No borres los datos del sitio ni el almacenamiento de Chrome si querés conservarlas.
+
+Recordatorios: la app puede mostrar notificaciones cuando está abierta y el navegador permite notificaciones. Los avisos exactos en segundo plano o con la app cerrada no están garantizados en esta versión web.
